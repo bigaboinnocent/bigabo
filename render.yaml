@@ -1,0 +1,21 @@
+# Render Blueprint: New + > Blueprint, point it at this repo.
+# One web service serves BOTH the API and the built React app.
+services:
+  - type: web
+    name: portfolio-site
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node backend/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
